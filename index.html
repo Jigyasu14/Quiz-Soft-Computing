@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Computing Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="subtitle">SOFT COMPUTING QUIZ</p>
+        <h1>Soft Computing Assessment</h1>
+        <p class="meta">Professor: Er. Aditi Mahajan | Date: <span id="quizDate"></span></p>
+        <p class="intro">Enter your details to start the 20-minute quiz. All questions are multiple-choice, with no negative marks.</p>
+      </div>
+      <div class="hero-graphic"></div>
+    </header>
+
+    <main class="content">
+      <section class="panel" id="studentDetailsPanel">
+        <h2>Student Details</h2>
+        <form id="studentForm" novalidate>
+          <div class="field-row">
+            <label for="studentName">Name</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" required />
+          </div>
+          <div class="field-row">
+            <label for="rollNumber">Roll No</label>
+            <input type="text" id="rollNumber" placeholder="Enter your roll number" required />
+          </div>
+          <div class="field-row">
+            <label for="emailAddress">Email Id</label>
+            <input type="email" id="emailAddress" placeholder="student@example.com" required />
+          </div>
+          <div class="field-row">
+            <label for="quizDateInput">Quiz Date</label>
+            <input type="date" id="quizDateInput" required />
+          </div>
+          <button type="button" class="primary-button" id="startButton">Start Test</button>
+          <p class="hint">Your responses are kept locally during the test and exported as a response sheet after submission.</p>
+        </form>
+      </section>
+
+      <section class="panel hidden" id="quizPanel">
+        <div class="quiz-header">
+          <div>
+            <h2>Soft Computing Quiz</h2>
+            <p class="timer-label">Time Remaining: <span id="timer">20:00</span></p>
+          </div>
+        </div>
+
+        <div class="quiz-info">
+          <p class="quiz-meta">CSPE-612(vi) — Soft Computing | HPTU Hamirpur | Quiz Bank | Total: 50 Marks | 15+10+5 Questions</p>
+          <div class="quiz-sections">
+            <p><strong>SECTION A — Single Correct MCQ</strong> [15 Qs x 1 Mark = 15 Marks]</p>
+            <p>Instructions: Each question carries 1 mark. Choose ONE correct answer.</p>
+            <p><strong>SECTION B — Multiple Select MCQ</strong> [10 Qs x 2 Marks = 20 Marks]</p>
+            <p>Instructions: Each question carries 2 marks. Select ALL correct options.</p>
+            <p><strong>SECTION C — Numerical Type</strong> [5 Qs x 3 Marks = 15 Marks]</p>
+            <p>Instructions: Each question carries 3 marks. Write ONE numerical answer.</p>
+          </div>
+        </div>
+
+        <form id="quizForm" class="quiz-form"></form>
+
+        <button type="button" class="primary-button" id="submitButton">Submit Test</button>
+
+        <div class="result-panel hidden" id="resultPanel">
+          <h2>Quiz Results</h2>
+          <p id="resultSummary"></p>
+          <div id="scoreBreakdown"></div>
+          <p id="sheetStatus" class="hint"></p>
+          <div id="colorTableContainer"></div>
+          <p class="thank-you">Thank you for submitting the quiz. Your final score is shown above.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>
